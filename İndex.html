@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ejder Portföy | Adana</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Segoe UI',sans-serif;background:#f0f2f5}
+.header{background:linear-gradient(135deg,#0f5132,#25D366);color:#fff;text-align:center;padding:30px 20px 25px;border-radius:0 0 25px 25px}
+.header h1{margin:0;font-size:26px;letter-spacing:1px}
+.header p{margin:8px 0 0;opacity:.9;font-size:14px}
+.card{background:#fff;max-width:480px;margin:-15px auto 20px;padding:22px;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+label{font-weight:700;font-size:13px;color:#333;display:block;margin-top:14px}
+input,select,textarea{width:100%;padding:13px;margin-top:6px;border:1.5px solid #e5e5e5;border-radius:12px;font-size:15px;background:#fafafa;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#25D366;background:#fff}
+.tip-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.tip-btn{border:1.5px solid #e5e5e5;padding:14px 8px;border-radius:14px;text-align:center;cursor:pointer;font-size:13px;font-weight:700;background:#fff}
+.tip-btn.active{background:#25D366;color:#fff;border-color:#25D366}
+.box{display:none}.box.active{display:block;animation:fade .3s}
+@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1}}
+button.main{background:#25D366;color:#fff;border:0;padding:16px;width:100%;border-radius:14px;font-size:16px;font-weight:800;margin-top:20px;cursor:pointer;box-shadow:0 5px 15px rgba(37,211,102,.3)}
+.small{text-align:center;font-size:12px;color:#888;margin-top:12px}
+.badge{display:inline-block;background:rgba(255,255,255,.2);padding:5px 12px;border-radius:20px;font-size:12px;margin-top:10px}
+.call-box{background:#f7fff9;border:1.5px dashed #25D366;border-radius:14px;padding:12px;margin-top:16px}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div style="font-size:40px">🏠</div>
+  <h1>EJDER PORTFÖY</h1>
+  <p>Adana • Alım - Satım - Kiralama</p>
+  <div class="badge">✨ 30 Saniyede Doldur ✨</div>
+</div>
+
+<div class="card">
+  <p style="margin:0;color:#555;font-size:14px;line-height:1.5">Size en doğru portföyü bulalım. Formu doldurun, <b>hemen WhatsApp'tan</b> dönüş yapalım.</p>
+
+  <label>Adınız Soyadınız *</label>
+  <input id="ad" placeholder="Örn: Ahmet Yılmaz">
+
+  <label>Siz Kimsiniz? *</label>
+  <div class="tip-grid">
+    <div class="tip-btn" onclick="sec(this,'ALICI')">🏠<br>ALICIYIM<br><span style="font-weight:400;font-size:11px">Ev Alacağım</span></div>
+    <div class="tip-btn" onclick="sec(this,'SATICI')">💰<br>SATICIYIM<br><span style="font-weight:400;font-size:11px">Evimi Satacağım</span></div>
+    <div class="tip-btn" onclick="sec(this,'KIRACI')">🔑<br>KİRACIYIM<br><span style="font-weight:400;font-size:11px">Kiralık Arıyorum</span></div>
+    <div class="tip-btn" onclick="sec(this,'EV SAHIBI')">🏢<br>EV SAHİBİYİM<br><span style="font-weight:400;font-size:11px">Kiraya Vereceğim</span></div>
+  </div>
+  <input type="hidden" id="tip">
+
+  <div id="ALICI" class="box">
+    <label>Hangi Bölgede Arıyorsunuz?</label>
+    <select id="a_bolge"><option>Çukurova</option><option>Seyhan</option><option>Sarıçam</option><option>Yüreğir</option><option>Karaisalı</option><option>Fark Etmez</option></select>
+    <label>Ne Arıyorsunuz?</label>
+    <select id="a_tip"><option>Daire</option><option>Villa / Müstakil</option><option>Arsa</option><option>Dükkan / İşyeri</option></select>
+    <label>Bütçeniz Nedir?</label>
+    <select id="a_butce"><option>2 Milyon Altı</option><option>2 - 4 Milyon</option><option>4 - 6 Milyon</option><option>6 Milyon +</option></select>
+    <label>Ödeme Şekli?</label>
+    <select id="a_odeme"><option>Peşin</option><option>Kredi</option><option>Peşin + Kredi</option></select>
+  </div>
+
+  <div id="SATICI" class="box">
+    <label>Gayrimenkulünüz Nerede?</label>
+    <input id="s_bolge" placeholder="Mahalle / Bölge yazın">
+    <label>Ne Satıyorsunuz?</label>
+    <select id="s_tip"><option>Daire</option><option>Villa / Müstakil</option><option>Arsa</option><option>Dükkan / İşyeri</option></select>
+    <label>Kaç Oda / Kaç m2?</label>
+    <input id="s_detay" placeholder="Örn: 3+1, 140m2">
+    <label>İstediğiniz Fiyat?</label>
+    <input id="s_fiyat" placeholder="Örn: 4.500.000 TL">
+    <label>Tapu Durumu?</label>
+    <select id="s_tapu"><option>Kat Mülkiyetli</option><option>Kat İrtifaklı</option><option>Hisseli</option><option>İpotekli</option></select>
+  </div>
+
+  <div id="KIRACI" class="box">
+    <label>Hangi Bölgede?</label>
+    <select id="k_bolge"><option>Çukurova</option><option>Seyhan</option><option>Sarıçam</option><option>Yüreğir</option><option>Fark Etmez</option></select>
+    <label>Kira Bütçeniz?</label>
+    <select id="k_butce"><option>15.000 - 25.000 TL</option><option>25.000 - 35.000 TL</option><option>35.000 - 50.000 TL</option><option>50.000 TL +</option></select>
+    <label>Eşya Durumu?</label>
+    <select id="k_esya"><option>Eşyalı</option><option>Eşyasız</option><option>Fark Etmez</option></select>
+    <label>Kim Taşınacak?</label>
+    <select id="k_kim"><option>Aile</option><option>Öğrenci</option><option>Bekar / Çalışan</option></select>
+  </div>
+
+  <div id="EV SAHIBI" class="box">
+    <label>Eviniz Nerede?</label>
+    <input id="e_bolge" placeholder="Mahalle / Bölge yazın">
+    <label>Kaç Oda / Kaç m2?</label>
+    <input id="e_detay" placeholder="Örn: 2+1, 90m2">
+    <label>İstediğiniz Kira?</label>
+    <input id="e_kira" placeholder="Örn: 30.000 TL">
+    <label>Eşya Durumu?</label>
+    <select id="e_esya"><option>Eşyalı</option><option>Eşyasız</option></select>
+    <label>Kime Vermek İstersiniz?</label>
+    <select id="e_kime"><option>Aile</option><option>Öğrenci</option><option>Memur</option><option>Fark Etmez</option></select>
+  </div>
+
+  <div class="call-box">
+    <label style="margin-top:0">📞 Sizi Ne Zaman Arayayım? *</label>
+    <label style="font-weight:400;font-size:12px;margin-top:6px">Hangi Gün?</label>
+    <select id="gun"><option>Bugün</option><option>Yarın</option><option>Bu Hafta İçi</option><option>Hafta Sonu</option><option>Fark Etmez</option></select>
+    <label style="font-weight:400;font-size:12px">Hangi Saat Aralığı?</label>
+    <select id="saat"><option>09:00 - 12:00</option><option>12:00 - 14:00</option><option>14:00 - 17:00</option><option>17:00 - 19:00</option><option>19:00 - 21:00</option><option>Fark Etmez, Müsait Olunca Ara</option></select>
+  </div>
+
+  <label>Ek Notunuz Var mı?</label>
+  <textarea id="not" rows="2" placeholder="Örn: Site içi olsun, ara kat olsun..."></textarea>
+
+  <button class="main" onclick="gonder()">WhatsApp'tan Gönder ✅</button>
+  <div class="small">Bilgileriniz sadece Ejder Portföy ile paylaşılır. 🔒<br>Ejder Murat İspir • 0545 917 87 55</div>
+</div>
+
+<script>
+let secilen="";
+function sec(el,val){
+  document.querySelectorAll('.tip-btn').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('tip').value=val;
+  secilen=val;
+  document.querySelectorAll('.box').forEach(b=>b.classList.remove('active'));
+  document.getElementById(val).classList.add('active');
+}
+function gonder(){
+  let ad=document.getElementById('ad').value.trim();
+  let tip=document.getElementById('tip').value;
+  let not=document.getElementById('not').value.trim();
+  let gun=document.getElementById('gun').value;
+  let saat=document.getElementById('saat').value;
+  if(!ad||!tip){alert('Lütfen adınızı ve kim olduğunuzu seçin.');return;}
+  let msg="*YENİ MÜŞTERİ FORMU*\n----------------\n👤 Ad: "+ad+"\n📌 Tip: "+tip+"\n";
+  if(tip=="ALICI")msg+="📍 Bölge: "+document.getElementById('a_bolge').value+"\n🏠 Ne: "+document.getElementById('a_tip').value+"\n💰 Bütçe: "+document.getElementById('a_butce').value+"\n💳 Ödeme: "+document.getElementById('a_odeme').value;
+  if(tip=="SATICI")msg+="📍 Bölge: "+document.getElementById('s_bolge').value+"\n🏠 Ne: "+document.getElementById('s_tip').value+"\n📐 Detay: "+document.getElementById('s_detay').value+"\n💰 Fiyat: "+document.getElementById('s_fiyat').value+"\n📄 Tapu: "+document.getElementById('s_tapu').value;
+  if(tip=="KIRACI")msg+="📍 Bölge: "+document.getElementById('k_bolge').value+"\n💰 Bütçe: "+document.getElementById('k_butce').value+"\n🛋️ Eşya: "+document.getElementById('k_esya').value+"\n👨‍👩‍👧 Kim: "+document.getElementById('k_kim').value;
+  if(tip=="EV SAHIBI")msg+="📍 Bölge: "+document.getElementById('e_bolge').value+"\n📐 Detay: "+document.getElementById('e_detay').value+"\n💰 Kira: "+document.getElementById('e_kira').value+"\n🛋️ Eşya: "+document.getElementById('e_esya').value+"\n👨‍👩‍👧 Kime: "+document.getElementById('e_kime').value;
+  msg+="\n📞 Aranma: "+gun+" - "+saat;
+  if(not)msg+="\n📝 Not: "+not;
+  window.open("https://wa.me"+encodeURIComponent(msg),"_blank");
+}
+</script>
+</body>
+</html>
